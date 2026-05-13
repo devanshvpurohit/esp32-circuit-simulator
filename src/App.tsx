@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Canvas from './components/Canvas/Canvas';
 import Toolbar from './components/Toolbar/Toolbar';
 import ComponentLibrary from './components/ComponentLibrary/ComponentLibrary';
@@ -6,28 +6,15 @@ import PropertiesPanel from './components/PropertiesPanel/PropertiesPanel';
 import CodeEditor from './components/CodeEditor/CodeEditor';
 import SerialMonitor from './components/SerialMonitor/SerialMonitor';
 import TopBar from './components/TopBar/TopBar';
-import { WelcomeScreen } from './components/WelcomeScreen';
 
 function App() {
   const [showComponentLibrary, setShowComponentLibrary] = useState(true);
   const [showPropertiesPanel, setShowPropertiesPanel] = useState(true);
   const [showCodeEditor, setShowCodeEditor] = useState(false);
   const [showSerialMonitor, setShowSerialMonitor] = useState(false);
-  const [showWelcome, setShowWelcome] = useState(false);
-
-  useEffect(() => {
-    // Show welcome screen on first visit
-    const hasVisited = localStorage.getItem('esp32-sim-visited');
-    if (!hasVisited) {
-      setShowWelcome(true);
-      localStorage.setItem('esp32-sim-visited', 'true');
-    }
-  }, []);
 
   return (
     <div className="w-screen h-screen bg-slate-950 text-gray-100 flex flex-col overflow-hidden">
-      {/* Welcome Screen */}
-      {showWelcome && <WelcomeScreen onClose={() => setShowWelcome(false)} />}
       {/* Top Bar */}
       <TopBar
         onToggleComponentLibrary={() => setShowComponentLibrary(!showComponentLibrary)}

@@ -1,11 +1,13 @@
 import type { Component } from '@/types';
 
 export function ESP32Visual({ component }: { component: Component }) {
+  const variant = component.properties.variant as string || 'ESP32';
+  
   return (
     <div className="w-full h-full bg-gradient-to-br from-blue-900 to-blue-700 rounded-lg border-2 border-blue-600 shadow-lg relative overflow-hidden">
       {/* Board label */}
       <div className="absolute top-2 left-1/2 transform -translate-x-1/2 bg-white text-blue-900 px-2 py-0.5 rounded text-xs font-bold">
-        ESP32
+        {variant}
       </div>
       
       {/* Chip representation */}
@@ -135,13 +137,16 @@ export function DHT22Visual({ component }: { component: Component }) {
 }
 
 export function OLEDVisual({ component }: { component: Component }) {
+  const width = component.properties.width as number || 128;
+  const height = component.properties.height as number || 64;
+  
   return (
     <div className="w-full h-full bg-slate-800 rounded border-2 border-slate-700 flex flex-col">
       {/* OLED screen */}
       <div className="flex-1 bg-black m-2 rounded flex items-center justify-center text-blue-400 text-xs font-mono">
         <div className="text-center">
           <div>OLED Display</div>
-          <div className="text-[8px] mt-1">128x64</div>
+          <div className="text-[8px] mt-1">{width}x{height}</div>
         </div>
       </div>
       
@@ -191,6 +196,7 @@ export function ServoVisual({ component }: { component: Component }) {
 }
 
 export function DefaultVisual({ component }: { component: Component }) {
+  const componentType = component.type;
   const icons: Record<string, string> = {
     'esp32-devkit-v1': '🔷',
     'esp32-s3': '🔷',
@@ -215,8 +221,8 @@ export function DefaultVisual({ component }: { component: Component }) {
   return (
     <div className="w-full h-full bg-slate-800 border-2 border-slate-600 rounded-lg flex items-center justify-center text-xs">
       <div className="text-center">
-        <div className="text-2xl mb-1">{icons[component.type] || '⚡'}</div>
-        <div className="font-medium text-gray-300">{component.type}</div>
+        <div className="text-2xl mb-1">{icons[componentType] || '⚡'}</div>
+        <div className="font-medium text-gray-300">{componentType}</div>
       </div>
     </div>
   );
