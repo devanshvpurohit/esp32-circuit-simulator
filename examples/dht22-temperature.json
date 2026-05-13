@@ -1,0 +1,57 @@
+{
+  "name": "DHT22 Temperature Monitor",
+  "description": "Read temperature and humidity from DHT22 sensor",
+  "components": [
+    {
+      "id": "esp32-1",
+      "type": "esp32-devkit-v1",
+      "category": "boards",
+      "position": { "x": 200, "y": 100 },
+      "rotation": 0,
+      "size": { "width": 120, "height": 300 }
+    },
+    {
+      "id": "dht22-1",
+      "type": "dht22",
+      "category": "sensors",
+      "position": { "x": 400, "y": 200 },
+      "rotation": 0,
+      "size": { "width": 60, "height": 80 },
+      "properties": {
+        "temperature": 25,
+        "humidity": 50,
+        "updateInterval": 2000
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "wire-1",
+      "fromComponentId": "esp32-1",
+      "fromPinId": "3V3",
+      "toComponentId": "dht22-1",
+      "toPinId": "VCC",
+      "color": "#ef4444",
+      "points": []
+    },
+    {
+      "id": "wire-2",
+      "fromComponentId": "esp32-1",
+      "fromPinId": "GPIO4",
+      "toComponentId": "dht22-1",
+      "toPinId": "DATA",
+      "color": "#3b82f6",
+      "points": []
+    },
+    {
+      "id": "wire-3",
+      "fromComponentId": "esp32-1",
+      "fromPinId": "GND",
+      "toComponentId": "dht22-1",
+      "toPinId": "GND",
+      "color": "#000000",
+      "points": []
+    }
+  ],
+  "code": "// DHT22 Temperature and Humidity Monitor\n// ESP32 GPIO4 connected to DHT22 DATA pin\n\n#include <DHT.h>\n\n#define DHTPIN 4\n#define DHTTYPE DHT22\n\nDHT dht(DHTPIN, DHTTYPE);\n\nvoid setup() {\n  Serial.begin(115200);\n  Serial.println(\"DHT22 Temperature Monitor\");\n  dht.begin();\n}\n\nvoid loop() {\n  // Wait a few seconds between measurements\n  delay(2000);\n  \n  // Read temperature and humidity\n  float humidity = dht.readHumidity();\n  float temperature = dht.readTemperature();\n  \n  // Check if readings failed\n  if (isnan(humidity) || isnan(temperature)) {\n    Serial.println(\"Failed to read from DHT sensor!\");\n    return;\n  }\n  \n  // Print results\n  Serial.print(\"Temperature: \");\n  Serial.print(temperature);\n  Serial.print(\"°C  \");\n  Serial.print(\"Humidity: \");\n  Serial.print(humidity);\n  Serial.println(\"%\");\n  \n  // Calculate heat index\n  float heatIndex = dht.computeHeatIndex(temperature, humidity, false);\n  Serial.print(\"Heat Index: \");\n  Serial.print(heatIndex);\n  Serial.println(\"°C\");\n  Serial.println(\"---\");\n}"
+}

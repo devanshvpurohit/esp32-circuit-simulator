@@ -1,0 +1,76 @@
+{
+  "name": "Blink LED",
+  "description": "Simple LED blink example using ESP32 GPIO2",
+  "components": [
+    {
+      "id": "esp32-1",
+      "type": "esp32-devkit-v1",
+      "category": "boards",
+      "position": { "x": 200, "y": 100 },
+      "rotation": 0,
+      "size": { "width": 120, "height": 300 },
+      "properties": {
+        "variant": "ESP32-DevKit-V1",
+        "flashSize": "4MB",
+        "frequency": "240MHz"
+      }
+    },
+    {
+      "id": "led-1",
+      "type": "led",
+      "category": "basic",
+      "position": { "x": 400, "y": 200 },
+      "rotation": 0,
+      "size": { "width": 30, "height": 50 },
+      "properties": {
+        "color": "red",
+        "brightness": 255,
+        "forwardVoltage": 2.0,
+        "current": 20
+      }
+    },
+    {
+      "id": "resistor-1",
+      "type": "resistor",
+      "category": "basic",
+      "position": { "x": 400, "y": 280 },
+      "rotation": 90,
+      "size": { "width": 60, "height": 20 },
+      "properties": {
+        "resistance": 220,
+        "tolerance": 5,
+        "power": 0.25
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "wire-1",
+      "fromComponentId": "esp32-1",
+      "fromPinId": "GPIO2",
+      "toComponentId": "led-1",
+      "toPinId": "Anode",
+      "color": "#ef4444",
+      "points": []
+    },
+    {
+      "id": "wire-2",
+      "fromComponentId": "led-1",
+      "fromPinId": "Cathode",
+      "toComponentId": "resistor-1",
+      "toPinId": "Pin1",
+      "color": "#6b7280",
+      "points": []
+    },
+    {
+      "id": "wire-3",
+      "fromComponentId": "resistor-1",
+      "fromPinId": "Pin2",
+      "toComponentId": "esp32-1",
+      "toPinId": "GND",
+      "color": "#000000",
+      "points": []
+    }
+  ],
+  "code": "// Blink LED Example\n// ESP32 GPIO2 connected to LED\n\n#define LED_PIN 2\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED_PIN, OUTPUT);\n  Serial.println(\"Blink LED Example Started\");\n}\n\nvoid loop() {\n  digitalWrite(LED_PIN, HIGH);\n  Serial.println(\"LED ON\");\n  delay(1000);\n  \n  digitalWrite(LED_PIN, LOW);\n  Serial.println(\"LED OFF\");\n  delay(1000);\n}"
+}
